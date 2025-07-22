@@ -48,3 +48,8 @@ class ValidationError(SDKException):
 class ConfigurationError(SDKException):
     """配置相关异常 - 当SDK配置不正确时抛出"""
     pass
+
+
+class CryptoError(SDKException):
+    """加密相关异常 - 当加密解密操作失败时抛出"""
+    pass

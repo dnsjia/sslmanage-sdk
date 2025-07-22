@@ -4,17 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sslmanage-sdk"
-version = "1.0.0"
-description = "A secure user authentication and session management SDK"
+version = "2.0.0"
+description = "A modern, extensible SSL management SDK with async support and dependency injection"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [
     {name = "dnsjia", email = "opensource@dnsjia.com"},
 ]
-keywords = ["authentication", "login", "sdk", "api", "security"]
+keywords = ["authentication", "login", "sdk", "api", "security", "async", "ssl", "certificates"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
@@ -23,11 +23,18 @@ classifiers = [
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+    "Topic :: Security :: Cryptography",
+    "Topic :: System :: Systems Administration",
 ]
 dependencies = [
-    "requests>=2.25.0",
-    "urllib3>=1.26.0",
+    "aiohttp>=3.8.0",
+    "cryptography>=3.4.0",
+    "pyyaml>=6.0",
+    "requests>=2.25.0",  # 向后兼容
+    "urllib3>=1.26.0",   # 向后兼容
 ]
 
 [project.optional-dependencies]
