@@ -1,8 +1,9 @@
 import requests
 import logging
+import time  # 添加缺失的time导入
 from typing import Optional, Dict, Any
 from urllib.parse import urlparse
-from src.utils.crypto import CryptoService
+from src.sslmanage.utils.crypto import CryptoService  # 修正导入路径
 from src.sslmanage.exceptions import AuthenticationError, NetworkError, SDKException, APIException
 
 __version__ = "1.0.0"
@@ -168,7 +169,7 @@ class UserLoginSDK:
         :return: 用户信息字典
         :raises AuthenticationError: 当Token无效或过期时
         :raises NetworkError: 网络请求失败时
-        :raises ApiError: API返回错误时
+        :raises APIException: API返回错误时  # 修正异常名称
         """
         if not self._check_token_validity():
             raise AuthenticationError("Token无效或已过期，请重新登录")
@@ -219,7 +220,6 @@ class UserLoginSDK:
 
 
 if __name__ == "__main__":
-    import time
     # 初始化 SDK，配置后端地址
     try:
         ssl = UserLoginSDK(base_url="https://ssl.dnsjia.com", timeout=15, max_retries=3)
@@ -239,7 +239,7 @@ if __name__ == "__main__":
 
             except AuthenticationError as e:
                 print(f"认证错误: {e}")
-            except (NetworkError, ApiError) as e:
+            except (NetworkError, APIException) as e:  # 修正异常名称
                 print(f"接口调用错误: {e}")
     except (ValueError, SDKException) as e:
         print(f"初始化失败: {e}")
