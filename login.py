@@ -3,7 +3,7 @@ import logging
 import time  # 添加缺失的time导入
 from typing import Optional, Dict, Any
 from urllib.parse import urlparse
-from src.sslmanage.utils.crypto import CryptoService  # 修正导入路径
+from src.sslmanage.crypto import CryptoService
 from src.sslmanage.exceptions import AuthenticationError, NetworkError, SDKException, APIException
 
 __version__ = "1.0.0"

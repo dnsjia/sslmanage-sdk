@@ -18,7 +18,7 @@ from .exceptions import (
     ValidationError,
     ConfigurationError
 )
-from .utils.crypto import CryptoService
+from .crypto import CryptoService
 from .utils.validators import URLValidator, InputValidator
 from .utils.http_client import HTTPClient
 from .api.endpoints.auth import AuthAPI
