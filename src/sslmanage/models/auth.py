@@ -6,7 +6,7 @@
 
 from typing import Dict, Any, Optional
 from dataclasses import dataclass
-from base import BaseResponse
+from .base import BaseResponse
 
 
 @dataclass

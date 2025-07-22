@@ -5,9 +5,9 @@
 """
 
 from typing import Dict, Any
-from src.sslmanage.models import UserInfo
-from src.sslmanage.exceptions import APIException, AuthenticationError
-from src.sslmanage.utils import HTTPClient
+from ...models.user import UserInfo
+from ...exceptions import APIException, AuthenticationError
+from ...utils.http_client import HTTPClient
 
 
 class UserAPI:
@@ -60,7 +60,7 @@ class UserAPI:
             if data.get("errCode") == 401:
                 raise AuthenticationError(f"认证失败: {error_msg}")
             else:
-                raise ApiError(
+                raise APIException(  # 修正异常名称
                     f"API错误: {error_msg}",
                     api_code=data.get("errCode")
                 )

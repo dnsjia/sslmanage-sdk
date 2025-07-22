@@ -6,10 +6,10 @@
 
 import time
 from typing import Dict, Any
-from src.sslmanage.models import UserLoginResponse
-from src.sslmanage.exceptions import APIException, ValidationError
-from src.sslmanage.utils import HTTPClient
-from src.sslmanage.utils import InputValidator
+from ...models.auth import UserLoginResponse
+from ...exceptions import APIException, ValidationError
+from ...utils.http_client import HTTPClient
+from ...utils.validators import InputValidator
 
 
 class AuthAPI:
