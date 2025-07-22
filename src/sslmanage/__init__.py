@@ -11,6 +11,7 @@ SSL管理SDK - 提供安全的用户认证和SSL证书管理功能
 from .client import SSLManageClient
 from .models.auth import UserLoginResponse
 from .models.user import UserInfo
+from .crypto import CryptoService
 from .exceptions import (
     SDKException,
     AuthenticationError,
@@ -27,6 +28,7 @@ __all__ = [
     "SSLManageClient",
     "UserLoginResponse",
     "UserInfo",
+    "CryptoService",
     "SDKException",
     "AuthenticationError", 
     "NetworkError",
