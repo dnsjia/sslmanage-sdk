@@ -1,0 +1,24 @@
+sslmanage-sdk/
+├── sslmanage/
+│   ├── __init__.py
+│   ├── client.py
+│   ├── models.py
+│   ├── exceptions.py
+│   ├── crypto.py
+│   └── utils.py
+├── tests/
+│   ├── __init__.py
+│   ├── test_client.py
+│   ├── test_models.py
+│   └── test_crypto.py
+├── docs/
+│   ├── README.md
+│   └── examples/
+├── setup.py
+├── pyproject.toml
+├── requirements.txt
+├── requirements-dev.txt
+├── README.md
+├── LICENSE
+├── MANIFEST.in
+└── .gitignore
