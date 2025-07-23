@@ -6,18 +6,12 @@ SSL管理SDK主客户端
 
 import time
 import logging
-from typing import Optional, Dict, Any, Union
+from typing import Optional, Dict, Any
 from contextlib import contextmanager
 
 from .models.auth import UserLoginResponse
 from .models.user import UserInfo
-from .exceptions import (
-    AuthenticationError,
-    NetworkError,
-    APIException,
-    ValidationError,
-    ConfigurationError
-)
+from .exceptions import AuthenticationError, ValidationError
 from .crypto import CryptoService
 from .utils.validators import URLValidator, InputValidator
 from .utils.http_client import HTTPClient
@@ -39,7 +33,7 @@ class SSLManageClient:
     - SSL证书管理（后续扩展）
 
     Example:
-        >>> client = SSLManageClient("https://api.example.com")
+        >>> client = SSLManageClient("https://ssl.dnsjia.com")
         >>> with client:
         >>>     result = client.login("username", "password")
         >>>     if result.success:

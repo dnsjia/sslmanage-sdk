@@ -4,7 +4,6 @@
 实现用户信息获取、更新等功能。
 """
 
-from typing import Dict, Any
 from ...models.user import UserInfo
 from ...exceptions import APIException, AuthenticationError
 from ...utils.http_client import HTTPClient
@@ -46,7 +45,8 @@ class UserAPI:
         url = f"{self.base_url}/api/{self.api_version}/user/info"
         headers = {
             "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}"
+            "token": f"jwt {token}",
+            "User-Agent": "sslmanage-python-sdk"
         }
 
         response = self.http_client.get(url, headers=headers)
@@ -60,7 +60,7 @@ class UserAPI:
             if data.get("errCode") == 401:
                 raise AuthenticationError(f"认证失败: {error_msg}")
             else:
-                raise APIException(  # 修正异常名称
+                raise APIException(
                     f"API错误: {error_msg}",
                     api_code=data.get("errCode")
                 )

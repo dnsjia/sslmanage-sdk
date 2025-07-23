@@ -22,7 +22,7 @@ from .exceptions import (
 
 __version__ = "1.0.0"
 __author__ = "SSL Manage Team"
-__email__ = "support@sslmanage.com"
+__email__ = "opensource@dnsjia.com"
 
 __all__ = [
     "SSLManageClient",

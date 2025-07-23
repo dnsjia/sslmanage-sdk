@@ -4,10 +4,8 @@
 实现用户登录、登出等认证功能。
 """
 
-import time
-from typing import Dict, Any
 from ...models.auth import UserLoginResponse
-from ...exceptions import APIException, ValidationError
+from ...exceptions import ValidationError
 from ...utils.http_client import HTTPClient
 from ...utils.validators import InputValidator
 
@@ -94,7 +92,8 @@ class AuthAPI:
         url = f"{self.base_url}/api/{self.api_version}/user/logout"
         headers = {
             "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}"
+            "token": f"jwt {token}",
+            "User-Agent": "sslmanage-python-sdk"
         }
 
         try:

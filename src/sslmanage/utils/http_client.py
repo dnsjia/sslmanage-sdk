@@ -5,10 +5,9 @@ HTTP客户端工具
 支持requests库和标准库urllib作为后端。
 """
 
-import time
 import logging
 import json
-from typing import Optional, Dict, Any, Union
+from typing import Optional, Dict, Any
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -22,7 +21,7 @@ try:
 except ImportError:
     HAS_REQUESTS = False
 
-from ..exceptions import NetworkError, ConfigurationError
+from ..exceptions import NetworkError
 
 
 class HTTPResponse:

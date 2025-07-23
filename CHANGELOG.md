@@ -5,7 +5,7 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 并且本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [1.0.0] - 2024-01-22
+## [1.0.0] - 2025-07-22
 
 ### 新增
 - 🎉 初始版本发布
@@ -22,7 +22,6 @@
 ### 技术特性
 - 支持Python 3.8+
 - HTTP后端：requests（推荐）或urllib（fallback）
-- 加密方式：AES-256-CBC（推荐）或Simple-Base64（fallback）
 - 自动重试和连接池优化
 - 完整的错误分类和处理
 

@@ -133,5 +133,5 @@ dmypy.json
 Thumbs.db
 
 # Project specific
-sslmanage.log
+sslmanage_sdk.log
 *.bak

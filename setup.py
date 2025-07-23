@@ -4,7 +4,6 @@ SSL管理SDK安装配置
 现代化的Python包安装脚本，符合最新的Python包管理标准。
 """
 
-import os
 import sys
 from pathlib import Path
 from setuptools import setup, find_packages
@@ -49,7 +48,7 @@ def get_version() -> str:
 # 项目元数据
 PACKAGE_NAME = "sslmanage-sdk"
 PACKAGE_VERSION = get_version()
-PACKAGE_DESCRIPTION = "SSL管理SDK - 提供安全的用户认证和SSL证书管理功能"
+PACKAGE_DESCRIPTION = "SSLManageSDK - 提供安全的用户认证和SSL证书管理功能"
 AUTHOR = "SSL Manage Team"
 AUTHOR_EMAIL = "opensource@dnsjia.com"
 PROJECT_URL = "https://github.com/dnsjia/sslmanage-sdk"

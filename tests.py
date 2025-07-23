@@ -23,7 +23,7 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
         logging.StreamHandler(),
-        logging.FileHandler('ssl_sdk.log', encoding='utf-8')
+        logging.FileHandler('sslmanage_sdk.log', encoding='utf-8')
     ]
 )
 
@@ -227,9 +227,9 @@ def main():
         demo.basic_usage_demo()
         
         # 运行其他演示
-        session_context_demo()
-        configuration_demo()
-        error_handling_demo()
+        # session_context_demo()
+        # configuration_demo()
+        # error_handling_demo()
         
     except KeyboardInterrupt:
         print("\n👋 用户中断程序")
