@@ -15,6 +15,7 @@ from .exceptions import AuthenticationError, ValidationError
 from .crypto import CryptoService
 from .utils.validators import URLValidator, InputValidator
 from .utils.http_client import HTTPClient
+from .utils.headers import HeaderManager
 from .api.endpoints.auth import AuthAPI
 from .api.endpoints.user import UserAPI
 
@@ -84,9 +85,25 @@ class SSLManageClient:
             logger=self._logger
         )
 
-        # 初始化API端点
-        self._auth_api = AuthAPI(self._http_client, self._base_url, self._api_version)
-        self._user_api = UserAPI(self._http_client, self._base_url, self._api_version)
+        # 初始化请求头管理器
+        self._header_manager = HeaderManager({
+            "Content-Type": "application/json",
+            "User-Agent": "sslmanage-python-sdk"
+        })
+
+        # 初始化API端点（共享请求头管理器）
+        self._auth_api = AuthAPI(
+            self._http_client, 
+            self._base_url, 
+            self._api_version,
+            self._header_manager
+        )
+        self._user_api = UserAPI(
+            self._http_client, 
+            self._base_url, 
+            self._api_version,
+            self._header_manager
+        )
 
         # Token管理
         self._token: Optional[str] = None
@@ -170,6 +187,8 @@ class SSLManageClient:
         """清除Token信息"""
         self._token = None
         self._token_expires_at = None
+        # 同步清除请求头管理器中的Token
+        self._header_manager.clear_token()
 
     def login(self, username: str, password: str) -> UserLoginResponse:
         """
@@ -203,6 +222,8 @@ class SSLManageClient:
             if response.success and response.token:
                 self._token = response.token
                 self._token_expires_at = time.time() + (response.expires_in or 3600)
+                # 同步Token到请求头管理器
+                self._header_manager.set_token(self._token)
                 self._logger.info(f"用户 {username} 登录成功")
 
             return response

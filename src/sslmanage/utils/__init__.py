@@ -5,10 +5,15 @@
 """
 
 from .validators import URLValidator, InputValidator
-from .http_client import HTTPClient
+from .http_client import HTTPClient, HTTPResponse
+from .headers import HeaderManager, RequestContext, default_header_manager
 
 __all__ = [
     'URLValidator', 
     'InputValidator',
-    'HTTPClient'
+    'HTTPClient',
+    'HTTPResponse',
+    'HeaderManager',
+    'RequestContext',
+    'default_header_manager'
 ]

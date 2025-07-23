@@ -4,15 +4,22 @@
 实现用户信息获取、更新等功能。
 """
 
+from typing import Optional
 from ...models.user import UserInfo
 from ...exceptions import APIException, AuthenticationError
 from ...utils.http_client import HTTPClient
+from ...utils.headers import HeaderManager
+from ..base import BaseAPI
 
 
-class UserAPI:
+class UserAPI(BaseAPI):
     """用户API端点类"""
 
-    def __init__(self, http_client: HTTPClient, base_url: str, api_version: str):
+    def __init__(self, 
+                 http_client: HTTPClient, 
+                 base_url: str, 
+                 api_version: str,
+                 header_manager: Optional[HeaderManager] = None):
         """
         初始化用户API
 
@@ -20,10 +27,9 @@ class UserAPI:
             http_client: HTTP客户端实例
             base_url: API基础URL
             api_version: API版本
+            header_manager: 请求头管理器
         """
-        self.http_client = http_client
-        self.base_url = base_url
-        self.api_version = api_version
+        super().__init__(http_client, base_url, api_version, header_manager)
 
     def get_user_info(self, token: str) -> UserInfo:
         """
@@ -42,25 +48,15 @@ class UserAPI:
         if not token:
             raise AuthenticationError("Token不能为空")
 
-        url = f"{self.base_url}/api/{self.api_version}/user/info"
-        headers = {
-            "Content-Type": "application/json",
-            "token": f"jwt {token}",
-            "User-Agent": "sslmanage-python-sdk"
-        }
+        # 临时设置token
+        original_token = self.get_token()
+        self.set_token(token)
 
-        response = self.http_client.get(url, headers=headers)
-        data = response.json()
-
-        if data.get("errCode") == 0:
+        try:
+            # 使用基础类的get方法，自动处理认证头和错误
+            data = self.get("/user/info")
             user_data = data.get("data", {})
             return UserInfo.from_dict(user_data)
-        else:
-            error_msg = data.get("errMsg", "获取用户信息失败")
-            if data.get("errCode") == 401:
-                raise AuthenticationError(f"认证失败: {error_msg}")
-            else:
-                raise APIException(
-                    f"API错误: {error_msg}",
-                    api_code=data.get("errCode")
-                )
+        finally:
+            # 恢复原始token
+            self.set_token(original_token)
