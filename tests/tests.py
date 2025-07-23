@@ -6,10 +6,12 @@ SSL管理SDK使用示例
 
 import logging
 import asyncio
+import os
+import sys
 from pathlib import Path
 from typing import Optional
 
-from src.sslmanage import SSLManageClient
+from src.sslmanage.client import SSLManageClient
 from src.sslmanage.exceptions import (
     AuthenticationError,
     NetworkError,
@@ -28,8 +30,11 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
-
-
+# 获取当前文件的绝对路径
+current_file = Path(__file__).resolve()
+PROJECT_ROOT = current_file.parent.parent
+sys.path.insert(0, str(PROJECT_ROOT / 'src'))
+print(sys.path, "====")
 class SSLClientDemo:
     """SSL客户端演示类"""
     
@@ -241,4 +246,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    print(sys.path, "====")
+    # main()

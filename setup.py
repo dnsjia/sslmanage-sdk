@@ -46,7 +46,7 @@ def get_version() -> str:
 
 
 # 项目元数据
-PACKAGE_NAME = "sslmanage-sdk"
+PACKAGE_NAME = "sslmanage"
 PACKAGE_VERSION = get_version()
 PACKAGE_DESCRIPTION = "SSLManageSDK - 提供安全的用户认证和SSL证书管理功能"
 AUTHOR = "SSL Manage Team"
