@@ -6,8 +6,8 @@
 """
 
 import base64
-from Cryptodome.Cipher import AES
-from Cryptodome.Util.Padding import pad, unpad
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import pad, unpad
 
 
 class CryptoService:

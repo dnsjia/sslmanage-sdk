@@ -11,8 +11,16 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from src.sslmanage.client import SSLManageClient
-from src.sslmanage.exceptions import (
+# 获取当前文件的绝对路径并添加src目录到Python路径
+current_file = Path(__file__).resolve()
+PROJECT_ROOT = current_file.parent.parent
+src_path = PROJECT_ROOT / 'src'
+if str(src_path) not in sys.path:
+    sys.path.insert(0, str(src_path))
+
+# 现在可以正确导入模块
+from sslmanage.client import SSLManageClient
+from sslmanage.exceptions import (
     AuthenticationError,
     NetworkError,
     APIException,
@@ -30,11 +38,7 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
-# 获取当前文件的绝对路径
-current_file = Path(__file__).resolve()
-PROJECT_ROOT = current_file.parent.parent
-sys.path.insert(0, str(PROJECT_ROOT / 'src'))
-print(sys.path, "====")
+
 class SSLClientDemo:
     """SSL客户端演示类"""
     
@@ -246,5 +250,4 @@ def main():
 
 
 if __name__ == "__main__":
-    print(sys.path, "====")
-    # main()
+    main()
