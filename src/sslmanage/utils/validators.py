@@ -106,3 +106,8 @@ class InputValidator:
             "has_digit": bool(re.search(r'\d', password)),
             "has_special": bool(re.search(r'[!@#$%^&*(),.?":{}|<>]', password))
         }
+
+    @staticmethod
+    def validate_domain(domain: str) -> bool:
+        """验证域名格式"""
+        return URLValidator.validate_domain(domain)

@@ -4,16 +4,23 @@
 实现用户登录、登出等认证功能。
 """
 
+from typing import Optional
 from ...models.auth import UserLoginResponse
 from ...exceptions import ValidationError
 from ...utils.http_client import HTTPClient
 from ...utils.validators import InputValidator
+from ...utils.headers import HeaderManager
+from ..base import BaseAPI
 
 
-class AuthAPI:
+class AuthAPI(BaseAPI):
     """认证API端点类"""
 
-    def __init__(self, http_client: HTTPClient, base_url: str, api_version: str):
+    def __init__(self, 
+                 http_client: HTTPClient, 
+                 base_url: str, 
+                 api_version: str,
+                 header_manager: Optional[HeaderManager] = None):
         """
         初始化认证API
 
@@ -21,10 +28,9 @@ class AuthAPI:
             http_client: HTTP客户端实例
             base_url: API基础URL
             api_version: API版本
+            header_manager: 请求头管理器
         """
-        self.http_client = http_client
-        self.base_url = base_url
-        self.api_version = api_version
+        super().__init__(http_client, base_url, api_version, header_manager)
 
     def login(self, username: str, password: str, encrypted_password: str) -> UserLoginResponse:
         """
@@ -50,16 +56,15 @@ class AuthAPI:
         if not InputValidator.validate_username(username):
             raise ValidationError("用户名格式不正确")
 
-        url = f"{self.base_url}/api/{self.api_version}/user/login"
         payload = {
             "username": username,
             "password": encrypted_password
         }
 
-        response = self.http_client.post(url, json=payload)
-        data = response.json()
+        try:
+            # 使用基础类的post_public方法（登录不需要认证）
+            data = self.post_public("/user/login", json=payload)
 
-        if data.get("errCode") == 0:
             # 提取token和过期时间
             token_data = data.get("data", {})
             token = token_data.get("token")
@@ -70,10 +75,10 @@ class AuthAPI:
                 token=token,
                 expires_in=expires_in
             )
-        else:
+        except Exception as e:
             return UserLoginResponse.create_failure(
-                message=data.get("errMsg", "登录失败"),
-                error_code=str(data.get("errCode"))
+                message=f"登录失败: {str(e)}",
+                error_code="LOGIN_ERROR"
             )
 
     def logout(self, token: str) -> UserLoginResponse:
@@ -89,23 +94,18 @@ class AuthAPI:
         if not token:
             return UserLoginResponse.create_success(message="未登录或Token已失效")
 
-        url = f"{self.base_url}/api/{self.api_version}/user/logout"
-        headers = {
-            "Content-Type": "application/json",
-            "token": f"jwt {token}",
-            "User-Agent": "sslmanage-python-sdk"
-        }
+        # 临时设置token进行登出请求
+        original_token = self.get_token()
+        self.set_token(token)
 
         try:
-            response = self.http_client.post(url, headers=headers)
-
-            if response.status_code in (200, 401):
-                return UserLoginResponse.create_success(message="登出成功")
-            else:
-                return UserLoginResponse.create_failure(
-                    message=f"登出失败: HTTP {response.status_code}"
-                )
+            # 使用基础类的post方法，自动处理认证头
+            self.post("/user/logout", expected_status=[200, 401])
+            return UserLoginResponse.create_success(message="登出成功")
         except Exception as e:
             return UserLoginResponse.create_failure(
                 message=f"登出请求失败: {str(e)}"
             )
+        finally:
+            # 恢复原始token（如果有的话）
+            self.set_token(original_token)
