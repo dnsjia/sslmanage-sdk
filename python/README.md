@@ -7,14 +7,15 @@ SSL管理系统的官方Python SDK，提供完整的API调用功能。
 ### 使用pip安装
 
 ```bash
-pip install sslmanage-sdk
+# 从 Git Tag 安装
+pip install "git+https://github.com/dnsjia/sslmanage-sdk.git@python/v1.1.0#subdirectory=python"
 ```
 
 ### 从源码安装
 
 ```bash
 git clone https://github.com/dnsjia/sslmanage-sdk.git
-cd sslmanage-sdk/sdk/python
+cd sslmanage-sdk/python
 pip install -e .
 ```
 
@@ -27,7 +28,7 @@ from sslmanage_sdk import Client
 
 # 创建客户端
 client = Client(
-    base_url="https://your-ssl-api.com",  # API基础URL
+    base_url="https://ssl.dnsjia.com",  # API基础URL
     access_key_id="ak_your_access_key_id",  # AccessKey ID
     secret_key="sk_your_secret_key",        # Secret Key
     timeout=30  # 请求超时时间（秒）

@@ -169,7 +169,7 @@ go get github.com/dnsjia/sslmanage-sdk/go@v1.1.0
 import "github.com/dnsjia/sslmanage-sdk/go"
 ```
 
-详细文档：[Go SDK README](sdk/go/sslmanage-sdk/README.md)
+详细文档：[Go SDK README](../go/README.md)
 
 ### Python SDK
 
@@ -179,19 +179,19 @@ pip install sslmanage-sdk
 
 # 从源码安装
 git clone https://github.com/dnsjia/sslmanage-sdk.git
-cd sslmanage-sdk/sdk/python
+cd sslmanage-sdk/python
 pip install -e .
 ```
 
-详细文档：[Python SDK README](sdk/python/README.md)
+详细文档：[Python SDK README](../python/README.md)
 
 ## 📖 示例代码
 
 ### Go 示例
 
 ```bash
-cd sdk/go/sslmanage-sdk/examples
-export SSLMANAGE_BASE_URL="https://your-api.com"
+cd go/examples
+export SSLMANAGE_BASE_URL="https://ssl.dnsjia.com"
 export SSLMANAGE_ACCESS_KEY_ID="ak_xxx"
 export SSLMANAGE_SECRET_KEY="sk_xxx"
 go run main.go
@@ -200,8 +200,8 @@ go run main.go
 ### Python 示例
 
 ```bash
-cd sdk/python
-export SSLMANAGE_BASE_URL="https://your-api.com"
+cd python
+export SSLMANAGE_BASE_URL="https://ssl.dnsjia.com"
 export SSLMANAGE_ACCESS_KEY_ID="ak_xxx"
 export SSLMANAGE_SECRET_KEY="sk_xxx"
 python -m sslmanage_sdk.examples.basic_usage
@@ -219,11 +219,11 @@ git clone https://github.com/dnsjia/sslmanage-sdk.git
 cd sslmanage-sdk
 
 # Go开发环境
-cd sdk/go/sslmanage-sdk
+cd go
 go mod tidy
 
 # Python开发环境
-cd sdk/python
+cd python
 pip install -e ".[dev]"
 ```
 
@@ -272,10 +272,10 @@ pip install -e ".[dev]"
 
 ## 🔗 相关链接
 
-- [SSL管理系统官网](https://your-ssl-site.com)
-- [API文档](docs/API.md)
-- [认证说明](docs/AUTHENTICATION.md)
-- [更新日志](CHANGELOG.md)
+- [SSL管理系统官网](https://ssl.dnsjia.com)
+- [完整使用文档](SDK_DOCUMENTATION.md)
+- [帮助中心](https://ssl.dnsjia.com/help)
+- [更新日志](../CHANGELOG.md)
 
 ---
 
