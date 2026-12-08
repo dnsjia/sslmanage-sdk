@@ -1,6 +1,0 @@
-# 核心依赖
-requests>=2.25.0
-urllib3>=1.26.0
-pycryptodome>=3.15.0
-
-# 本SDK需要以上依赖包才能正常运行

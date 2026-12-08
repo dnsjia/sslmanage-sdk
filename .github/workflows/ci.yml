@@ -1,0 +1,34 @@
+name: SDK CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['go/v*', 'python/v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  go-sdk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - run: go test -race -v ./...
+      - run: go build ./...
+
+  python-sdk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m unittest discover -s tests -v

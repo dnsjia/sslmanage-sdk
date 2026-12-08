@@ -1,4 +1,4 @@
-module github.com/dnsjia/sslmanage-sdk
+module github.com/dnsjia/sslmanage-sdk/go
 
 go 1.19
 

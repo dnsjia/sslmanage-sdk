@@ -5,7 +5,7 @@ import (
 	"log"
 	"os"
 
-	sslmanage "github.com/dnsjia/sslmanage-sdk"
+	sslmanage "github.com/dnsjia/sslmanage-sdk/go"
 )
 
 func main() {

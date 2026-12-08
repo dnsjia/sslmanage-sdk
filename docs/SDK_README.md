@@ -11,7 +11,7 @@ SSL管理系统的官方SDK集合，提供多种编程语言的API调用支持�
 ### Go SDK
 
 ```bash
-go get github.com/dnsjia/sslmanage-sdk
+go get github.com/dnsjia/sslmanage-sdk/go@v1.1.0
 ```
 
 ```go
@@ -20,7 +20,7 @@ package main
 import (
     "fmt"
     "log"
-    "github.com/dnsjia/sslmanage-sdk"
+    "github.com/dnsjia/sslmanage-sdk/go"
 )
 
 func main() {
@@ -163,10 +163,10 @@ export SSLMANAGE_SECRET_KEY="sk_your_secret_key"
 
 ```bash
 # 安装
-go get github.com/dnsjia/sslmanage-sdk
+go get github.com/dnsjia/sslmanage-sdk/go@v1.1.0
 
 # 使用
-import "github.com/dnsjia/sslmanage-sdk"
+import "github.com/dnsjia/sslmanage-sdk/go"
 ```
 
 详细文档：[Go SDK README](sdk/go/sslmanage-sdk/README.md)

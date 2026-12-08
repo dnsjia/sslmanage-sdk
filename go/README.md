@@ -5,7 +5,7 @@ SSL管理系统的官方 Go SDK，覆盖证书、域名服务商、Agent、联�
 ## 安装
 
 ```bash
-go get github.com/dnsjia/sslmanage-sdk
+go get github.com/dnsjia/sslmanage-sdk/go@v1.1.0
 ```
 
 ## 快速开始
@@ -17,7 +17,7 @@ import (
     "fmt"
     "log"
 
-    sslmanage "github.com/dnsjia/sslmanage-sdk"
+    sslmanage "github.com/dnsjia/sslmanage-sdk/go"
 )
 
 func main() {

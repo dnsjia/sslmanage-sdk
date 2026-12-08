@@ -51,7 +51,7 @@ pip install requests
 
 ```bash
 # 添加到你的 go.mod
-go get github.com/dnsjia/sslmanage-sdk
+go get github.com/dnsjia/sslmanage-sdk/go@v1.1.0
 ```
 
 ## 快速开始
@@ -88,7 +88,7 @@ import (
     "fmt"
     "log"
     
-    sslmanage "github.com/dnsjia/sslmanage-sdk"
+    sslmanage "github.com/dnsjia/sslmanage-sdk/go"
 )
 
 func main() {
@@ -582,7 +582,7 @@ import (
     "os"
     "time"
     
-    sslmanage "github.com/dnsjia/sslmanage-sdk"
+    sslmanage "github.com/dnsjia/sslmanage-sdk/go"
 )
 
 func main() {
